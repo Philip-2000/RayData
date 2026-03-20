@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "RayData"  # 你的包名
+version = "0.1.0"
+description = "Data Structure of VideoQA and Adapters for various VideoQA datasets"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+# 这里的依赖是“发布版”运行必须有的
+dependencies = [
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+# 🟢 开发版专用：只有你想做开发/测试时才装这些
+# 安装命令: pip install -e ".[dev]"
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",      # 代码格式化
+    "mkdocs",     # 文档生成工具
+]
+
+# 🔵 队友版专用：如果他们需要跑样例或看高级文档
+# 安装命令: pip install ".[collab]"
+collab = [
+    "pandas",     # 假设你的使用样例需要数据处理
+    "matplotlib",
+]
+
+[tool.setuptools]
+# 🚀 核心黑魔法：控制打包内容
+# 这决定了当别人 pip install 你时，他们能拿到什么
+packages = {find = {where = ["src"], exclude = ["test*", "spec*", "docs*"]}}
+
+[tool.setuptools.package-data]
+# 如果你有必须给队友看的接口定义文件（如 .json 或 .yaml）
+"*" = ["*.json", "*.yaml", "examples/*.py"]
+
+[tool.pytest.ini_options]
+# 这里的配置让你直接输入 pytest 就能跑
+testpaths = ["test"]
+markers = [
+    "load: mark a test as a load test.",
+    "golden: mark a test as a golden test.",
+    "red: mark a test as a red test.",
+    "performance: mark a test as a performance test.",
+    "function: mark a test as a function test.",
+]
